@@ -1,3 +1,4 @@
+````md
 ---
 title: DocChat AI
 emoji: 📄
@@ -8,32 +9,57 @@ app_file: app.py
 pinned: false
 ---
 
-# DocChat AI
+# 📄 DocChat AI
 
-DocChat AI is a simple RAG-based document question answering app built with Gradio, Sentence Transformers, and FAISS. Users can upload a PDF or TXT file, build a searchable index, and ask questions about the document in natural language.
+DocChat AI is a lightweight Retrieval-Augmented Generation (RAG) style document question-answering application built with **Gradio**, **Sentence Transformers**, and **FAISS**.
 
-## Live Demo
+Users can upload PDF or TXT documents, build a semantic search index, and ask natural-language questions to retrieve the most relevant information from the document.
 
-Add your Hugging Face Spaces link here.
+---
 
-## Features
+## 🚀 Live Demo
 
-- Upload PDF or TXT documents.
-- Build a semantic search index from document text.
-- Ask questions and retrieve the most relevant chunks.
-- Clean Gradio UI for fast demo and client use.
-- Lightweight and easy to deploy on Hugging Face Spaces.
+👉 **Hugging Face Space:**    https://huggingface.co/spaces/Jiraiyaa/DocChat-AI
 
-## Tech Stack
+---
 
-- Python
-- Gradio
-- Sentence Transformers
-- FAISS
-- pypdf
-- NumPy
+## 📸 Application Preview
 
-## Project Structure
+![DocChat AI Demo](assets/huggingface-demo.png)
+
+*DocChat AI running on Hugging Face Spaces.*
+
+---
+
+## ✨ Features
+
+- 📄 Upload PDF and TXT documents
+- 🧹 Automatic text cleaning and normalization
+- ✂️ Configurable chunk size and chunk overlap
+- 🧠 Semantic embeddings using Sentence Transformers
+- ⚡ Fast similarity search with FAISS
+- 📑 Page-aware source tracking
+- 🎯 Top-k retrieval with similarity scores
+- ⚠️ Confidence warning for weak matches
+- 🌐 Interactive Gradio web interface
+- ☁️ Deployable on Hugging Face Spaces
+
+---
+
+## 🏗️ Tech Stack
+
+| Component | Technology |
+|------------|------------|
+| Language | Python |
+| UI | Gradio |
+| Embeddings | Sentence Transformers |
+| Vector Search | FAISS |
+| PDF Parsing | pypdf |
+| Numerical Processing | NumPy |
+
+---
+
+## 📂 Project Structure
 
 ```text
 docchat-ai/
@@ -43,69 +69,196 @@ docchat-ai/
 ├── README.md
 ├── .gitignore
 │
-├── data/
-│   ├── sample.pdf
-│   └── .gitkeep
-│
 ├── artifacts/
 │   ├── faiss.index
 │   └── chunks.pkl
 │
-└── assets/
-    └── screenshots/
-```
+├── assets/
+│   └── screenshots/
+│
+└── data/
+    ├── sample.pdf
+    └── .gitkeep
+````
 
-## How It Works
+---
 
-1. User uploads a PDF or TXT file.
-2. The app extracts text from the file.
-3. The text is split into smaller chunks.
-4. Sentence Transformer embeddings are created for each chunk.
-5. FAISS stores the vectors for similarity search.
-6. When the user asks a question, the app retrieves the most relevant chunks.
+## ⚙️ How It Works
 
-## Installation
+### Step 1 — Upload Document
+
+The user uploads a PDF or TXT file through the Gradio interface.
+
+### Step 2 — Text Processing
+
+The document text is extracted, cleaned, and normalized.
+
+### Step 3 — Chunking
+
+The text is split into overlapping chunks to preserve context and improve retrieval quality.
+
+### Step 4 — Embedding Generation
+
+Each chunk is converted into a dense vector representation using a Sentence Transformer model.
+
+### Step 5 — Index Creation
+
+The embeddings are stored inside a FAISS vector index for efficient similarity search.
+
+### Step 6 — Question Answering
+
+When a user asks a question:
+
+1. The question is embedded.
+2. Similar chunks are retrieved from FAISS.
+3. Relevant passages are displayed as the answer.
+4. Source chunks and similarity scores are shown for transparency.
+
+---
+
+## 🛠 Installation
+
+Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/docchat-ai.git
+git clone https://github.com/novvacode/DocChat_AI.git
 cd docchat-ai
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment:
+
+### Windows
+
+```bash
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-## Run Locally
+---
+
+## ▶️ Run Locally
 
 ```bash
 python app.py
 ```
 
-## Usage
+The application will launch in your browser.
 
-1. Open the app.
-2. Upload a PDF or TXT document.
+---
+
+## 📖 Usage
+
+1. Upload a PDF or TXT file.
+2. Adjust chunk size and overlap if required.
 3. Click **Build Index**.
-4. Enter a question.
-5. Read the top retrieved answers.
+4. Enter your question.
+5. View the retrieved answer.
+6. Inspect retrieved chunks and similarity scores.
 
-## Screenshots
+---
 
-Add screenshots inside `assets/screenshots/` and place them here.
+## 💡 Example Questions
 
-## Example Use Cases
+### Physics Notes
 
-- FAQ assistant for company documents.
-- Internal knowledge base chatbot.
-- PDF question answering demo.
-- Client document support tool.
+* What are Newton's three laws of motion?
+* What is momentum?
+* Explain the concept of force.
+* What is an inertial frame?
 
-## Future Improvements
+### Research Papers
 
-- Support DOCX files.
-- Add answer generation with an LLM.
-- Add multi-document support.
-- Add chat history and source highlighting.
+* What problem does this paper address?
+* What methodology is proposed?
+* What are the main contributions?
+* Summarize the paper in three bullet points.
+* What are the future research directions?
 
-## Contact
+---
 
-Built by **Your Name**.
+## 🔍 Retrieval Pipeline
 
-Add your email or GitHub profile here.
+```text
+Document
+   │
+   ▼
+Text Extraction
+   │
+   ▼
+Chunking
+   │
+   ▼
+Sentence Transformer Embeddings
+   │
+   ▼
+FAISS Index
+   │
+   ▼
+Semantic Retrieval
+   │
+   ▼
+Relevant Chunks
+```
+
+---
+
+## 📈 Current Capabilities
+
+✅ Semantic document search
+
+✅ Page-aware retrieval
+
+✅ Similarity scoring
+
+✅ Adjustable chunking strategy
+
+✅ Hugging Face deployment
+
+---
+
+## 🚧 Future Improvements
+
+* Multi-document indexing
+* DOCX support
+* Local LLM integration (Ollama)
+* Answer generation from retrieved context
+* Chat history
+* Highlighted source passages
+* Hybrid retrieval (BM25 + Dense Retrieval)
+
+---
+
+## 👨‍💻 Author
+
+**Daksh**
+
+M.Tech (AI & ML)
+MIT Bengaluru
+
+GitHub: https://github.com/novvacode
+
+---
+
+## 📜 License
+
+This project is released under the MIT License.
+
+```
+```
