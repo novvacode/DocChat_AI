@@ -1,14 +1,3 @@
-````md
----
-title: DocChat AI
-emoji: 📄
-colorFrom: blue
-colorTo: indigo
-sdk: gradio
-app_file: app.py
-pinned: false
----
-
 # 📄 DocChat AI
 
 DocChat AI is a lightweight Retrieval-Augmented Generation (RAG) style document question-answering application built with **Gradio**, **Sentence Transformers**, and **FAISS**.
